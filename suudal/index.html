@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1-1 анги · Шинэ жилийн бэлэг</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b2545 0%,#13315c 55%,#1d4e89 100%);color:#1f2937;min-height:100vh;overflow-x:hidden}
+.lights{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;align-items:flex-start;z-index:5;pointer-events:none;background:linear-gradient(#0000,#0000)}
+.lights i{width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:8px;display:block;animation:tw 1.6s ease-in-out infinite}
+.lights i:nth-child(4n+1){background:#ff6b6b;box-shadow:0 0 10px #ff6b6b}
+.lights i:nth-child(4n+2){background:#ffd43b;box-shadow:0 0 10px #ffd43b;animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#69db7c;box-shadow:0 0 10px #69db7c;animation-delay:.8s}
+.lights i:nth-child(4n){background:#74c0fc;box-shadow:0 0 10px #74c0fc;animation-delay:1.2s}
+.wire{position:fixed;top:6px;left:0;right:0;height:2px;background:#2b2b2b;z-index:4;pointer-events:none}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:56px 14px 60px}
+h1{font-size:30px;text-align:center;color:#fff;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+h1 .g{color:#ffd43b}
+.sub{text-align:center;color:#d0e3ff;margin-top:8px;font-size:17px}
+#gift{display:block;margin:26px auto 0;cursor:pointer;background:none;border:0;text-align:center}
+#gift .box{font-size:120px;line-height:1;display:inline-block;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+#gift .hint{display:block;margin-top:10px;font-size:19px;font-weight:700;color:#ffd43b}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+#main{display:none;animation:pop .5s ease-out}
+.card{background:#fffdf5;border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 4px 18px rgba(0,0,0,.28);border:2px solid #ffd43b}
+.card h2{font-size:19px;color:#a61e4d;margin-bottom:10px}
+.row1{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font-size:19px;padding:14px;border-radius:12px;border:2px solid #0f4c5c;background:#fff;color:#1f2937}
+button.go{font-size:18px;font-weight:700;padding:0 20px;border-radius:12px;border:0;background:#c92a2a;color:#fff;cursor:pointer}
+button.go:disabled{opacity:.6}
+#err{display:none;margin-top:10px;color:#c92a2a;font-weight:600}
+.note{margin-top:8px;font-size:14px;color:#6b7280}
+#me{display:none;margin-top:14px;text-align:center;background:linear-gradient(135deg,#ffe8a3,#ffc2d1);border-radius:16px;padding:18px;animation:pop .4s ease-out}
+#me .big{font-size:26px;font-weight:800;color:#7c2d12}
+#me .r{margin-top:8px;font-size:18px}
+#me .msg{margin-top:12px;font-size:17px;font-style:italic;color:#5b2a86}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lbl{text-align:center;color:#475569;font-weight:700;margin:8px 0 0;font-size:15px}
+.rules{margin-top:6px;display:grid;gap:8px}
+.rules div{background:#fff3bf;border-radius:12px;padding:12px;font-size:16px}
+.foot{text-align:center;margin-top:22px;font-size:18px;color:#ffe066;font-weight:700}
+.tree{text-align:center;font-size:38px;letter-spacing:6px;margin-top:6px}
+#snow,#cf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:1}#cf{z-index:9}
+.msvg{width:100%;display:block}
+@media(max-width:760px){.msvg{min-width:1000px}h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.lights i,#gift .box{animation:none}}
+</style>
+</head>
+<body>
+<div class="wire"></div>
+<div class="lights" id="lights"></div>
+<canvas id="snow"></canvas>
+<canvas id="cf"></canvas>
+<div class="wrap">
+  <h1>Хэрэглээний программ <span class="g">1-1</span> анги</h1>
+  <p class="sub">Шинэ жилийн бэлэг · багшаас та бүхэнд</p>
+  <div class="tree">🎄 ⭐ 🎄</div>
+
+  <button id="gift" aria-label="Бэлгийг нээх"><span class="box">🎁</span><span class="hint">Товшоод нээгээрэй!</span></button>
+
+  <div id="main">
+    <div class="card">
+      <h2>Шинэ суудлаа мэдмээр байна уу?</h2>
+      <form class="row1" id="f" autocomplete="off">
+        <input type="text" id="nm" placeholder="Нэрээ бич (жишээ: Саруул)" autocapitalize="words" aria-label="Нэр">
+        <button class="go" id="btn" type="submit">Харах</button>
+      </form>
+      <div id="err">Нэр олдсонгүй. Зөвхөн өөрийн нэрийг (овоггүй) зөв бичээрэй.</div>
+      <div class="note">Нэрийг зөвхөн чи өөрөө бичиж харна. Бусдын нэр энд харагдахгүй.</div>
+      <div id="me"></div>
+    </div>
+
+    <div class="card">
+      <h2>Манай ангийн суудал</h2>
+      <div class="scroll" id="map"></div>
+      <p class="lbl">Ширээ 1 нь самбарт хамгийн ойр, 4 нь хамгийн хойно</p>
+    </div>
+
+    <div class="card">
+      <h2>Хамтрагчтайгаа гурван амлалт</h2>
+      <div class="rules">
+        <div>1. Хамтрагчийнхаа хэлэхийг хүндэтгэн сонсоно.</div>
+        <div>2. Ойлгоогүй зүйлээ асууна, асуусныг нь тайлбарлаж өгнө.</div>
+        <div>3. Алдаа гаргах нь сурч байгаа гэсэн үг. Бие биенээ шоолохгүй.</div>
+      </div>
+    </div>
+
+    <p class="foot">Шинэ жилийн мэнд хүргэе! Хамтдаа суралцаж, хамтдаа өснө. 🎄</p>
+  </div>
+</div>
+
+<script>
+var SALT="EQiSsU4qFxNaej5Rrq2FKg==",ITER=150000,RECS={"531abc356edf18c7f283abd3713bd620b93dcf7c6bb13191d67857bf0e6a2113": "e09e+XK+2k2q5zXewTEL8fUuwJ9r4ofQFavHBQ0Ps+HKwFxWtqOQHiZhAz2fOvopsLv7r361j4/Kh/5HxFtECuy/PP67wc54gs5bcnw02h+m1jKQhoZRwQnbvHwwFVrljJAPMoWatnN0wJWKSiJ1vO/LIMldkS2rPwVC9gpfBLwwJZ6v6tOBwrHoJJCyJ4ZxU9E5qfEQ/CfsuCcJzLhB693+S/a/tIfIaE1C84XCdIE4yl8ukw==", "280407d197c46d8490a7007f580e7fc0f75fc7b580e21289dbf5e20bb12d8666": "CSWjzsAQWKWTkqij911WNnmjl8u69ATybYi4rHnhrt2it/jOs5ZGKH11csxXEl0kucQ5dntJjTqGa4QIWVXoJu7UVDcXpcJGHZGKO2JW1Hg4fDpa0ju+SG8RrZ0dIk/bOBCtCG5RRmaB39kkri/MksMV6szZPDtUACWfPEBvcbCjiBQf2Ttd+nejpJIoluozUK1HiB3J4WKe1usJT24oxJKQ7XSegS0BwI+a/wjToQ==", "31d91ea74bd879ebe1e9ff865209e1ad6360cd5a1dd2f5434a332f68a61af111": "OV1vNlwa4icFgzUA0r+Ol+8KjWuXMP3gCdXW1dAVAOc3Dh4eNvbKVKLYGXvE54C27TvK6xPHe06dQOCTvPLLuXGT6FuVONyRgwlU/X58cXqMjzqEJJAA85QBqwNWKUY32nPOJ4PjoOTMXtwNheOKFwG3u8ibFl2I0mC7kQyxC4A96TMkR62OPAU6dG6STHf/QS3wChIi7AcNADUABFLA7E/m3qUnb0awckFLMedaHw==", "9d12aa36701d500ab431565d458eb9d8e5d1a5c78725d90c2af77196303c5a8e": "wLNLXxYuq4OHKNwpaoTNYK3tKHrDIGxkuCOeHsYNSsDAQ53ugoMhXo1m8Q8VgvlVzCSFRRW8immwu21/d9akHZZzYdVAixzJ/U4f9lhe944SP1Yl3DVbQFqMRXQ5a11cQaiDHix6LI2cwF1rJqfn0fkXvmG6v+Zj+Pn55rVvBO/T7ACud2DCelMLvupRzUY3Tgb5MAHycs6ZuIDRMcIl+4mMXnut/AekKU/CDFVQzG1xRKP7pz0=", "685c329ec014de2f2f4f8932fc427063208218437d2e18ec7f36183bec53b959": "2baVfPlfd69KB1PkXuGHQztz+C11zMNAfp3WQjecxzeYdIeWv9Zqy3t8TNg1ruiQEr3EcEPLSycU3XFkOb88+aLeawi4JfVWZ/uQ7cO7eXOX2kBTVOBJZVkyhwMOpiASIa7tNbfAJV9H3Dj5MM304GExXOpImMoQnao/3zzOlDbCaroiZ/Ftcuc4Efj1P6U5XM8SbMHNdkBOpmztDYoINgEb1yZRnA70", "b8022d8ad69e179df7340e30c852305f397cdc74db4bca88566a54e9dff30290": "euZows0NZ6HlsvZCZCjHk2Cio9xRAALmW6hsT67nYPuRxWmTZY6PwXeGv3RJzfhWR0tEpx8vv5rDcm3aWFK3WBLI9MUNgM97ta2AKylbB0mWTefAEobtC4v56CTzYXxaivveEikCcnQMvCUSdFH5xUeTQNjtj1h9EkK8s7+gPePLnJCbSnErPIreCQ63/CGr/ehK2gU5zXxKW34j8XMfr5+8AGtqY+4YgqL9O1cPv1M1+p1Q+y/P", "82f44a20785b1b9b0a68c85d934b65e5cc96e76eb9b722c431fcae944b1748e8": "HhfCYKhPYPTxMFE6vlZxijBEWCQGsSsyf0uUBnel9rhvuJCKuL0bcQ1iDmZYjUGECoVdNU4vjJ1w9L5iATBeysVniqv+CJsGLwUEbr/KChr5cVar2U5cwT5BXoGPLd+EqqJf+rSOSJ8C2B3n8oHkgNUxbx5Ncy98CX/vmsiG/n+r0wI87Typ1DBT/KJmsIke9H+EvFVqFE9AOcuLNpA=", "b317946e7ae8bc38dc508bc137bb72e623e988dce8c7b34f558e82c466f9204a": "i9FhPbLekv6qvCtI16yDixVMOzjCl4Rvi7IkPbd7V8U8mq+OPSVs9qMIrnGz18m4vSiCGbEKl66DOIQcn5aFadWblDd7llO/L8Oz9KWMh5TOaUJnj60zvx5ZepcOF5uWZxIKT1qLmJKtb1bdvHjoCZlhydzvbVbpMjRiv+JfokDEuMJJ0LRPSC6k9YPjKjSLDnliDTo/WxqPWU84Tz7P2aVna6kiegVFUD9vqqQK9LgFLKsg", "0d7d3fcb51971e291cfe34a5d6931d6a81dec510c5ad77880896580a2f79d96b": "VaxgWsMDqinrD0zXP0tmgeK7C97lEBx8QcWAA0OOzYBsPLFJBXtg3kFT+uYUiTOIsDzFaIDoEaGKvdssoN51a3hMWrtRox90Vs5wXzvemdPjJsZo17GeNT8Y38O2PCc0z7cMmWw0rPcdTUBzvQh7GO6wRlXinP1el3FSWTGrB0jRyEoefVaKM0xXuViKrrOSs2tJXBGo31kxBtVKYhoaLyA5PPkwEUUdi/nHza0=", "034741aeb8b2cbf9f4cf3c81627fd0be1a6dab40d6775535b24cf311bcd6d29b": "q0xKX9OUNpLDltOEdNN5W2tdVITeeX15qsqwMNtZTC3ZstGa2NCXbpMeER29HvT1z4gqTsu6W8KeBZ2slNmxy3PtknNxyKYK+vnXfdmM0MPSLo9c4muL1xL3WaGatHu2/MT5QHOXZPDRkqyvEzggjsaixs7SKNdJDGG95lgUfw0KboJCK+V2uTLN8DRwL4CPisZyivt9hTafkvvxt29940C7JFqxoMALun0OVmMiFdgKt9pxTaA=", "b9e66db62654b7710a873bba99edf55d50534636ff2a0e7817bf3305d90d175e": "IgbQSbNLMGv5EWmePke3u83CLUDw56ubOMff5Igxf6WFETN/37sQkA388x1OhsrCLxFGwWxLZa0pH39uCibUxGiatsthl38laex9NGHc868XEET9vWyf6tSP3bA/rlt7oBl5u/e9i69TDgydbgEX84MAsm70kpJQ4VWdMqOUrf1joduvtRpCCH63wxq02OBDTGBZrmWv7E8Bhc0L2TY/8hljDCFXsj4a58J39ZX6a6kJ", "c46fc7d82756205946ebaabd5ea599a31cb5ff1e91fb490919424ef1e5dc048a": "/kEytpeENFHVw2ZsDl87UgF5DRISc8N30BxF5wK7LKuoqo5mSOaA30meJDT+4k4s5iLYDCHqI80kzUW6FYHHLjOnTvScjBwaRSgZjiTeEy+c9Lvk2FhvkCp507vpkHnodu8FOX5WneYZ1gYu/IlHng03QYKzxLUyjlqPTKEMGBjM1LrTIVFdSyzKj5vsIQXc8hAs4nvA+7C8w8jfmIO5WWv58oB+kdDUKGJYZtUrA/mPJr0/eCc=", "b2832554cc7c10379fb3539ae90fd2fd40c5de20eb983641725d59a9ffcae059": "Gt99ddb71ODPglfjr1F1iLzS5rI29fUQpK6Umfuhxi7n/E4q8G7lWt/6ytRSVR8fgLd3oNiggHtlT/PZfX9w46lIe5JQ4H/HGYdb+EYyzJDPMKPv7WCJV2GhSJMhEYqoYLSbJLhIUYo6mTsO5kEDmk+Aupgy8vsXGbGYq4jkig+1SL1+sxKVPD9IJrj4lRiAZ7joGH0y3j4+nVP23Ul1BPMj2/NXRcq/iRo6HPldURv5", "17bf95f56072f15db16e31a061d088321e1ca5473736fb4169d524b0e592baec": "E/cekZ0H+yj6MdA7JD88IixfzK779lF+a3bOwgg0JVl0fLDKD92Vg80muLIpwLKuCaDTSJIH3/0+BrqFsXuj9ehdDwMNBvoNLnLWSJvEziKpcEs1nL5NHk1OP4SZm5NddRw4arawsUvmf4BISqfDyNaDeG2eynNHIbo5cUwdTy7Zc4m4AEso2Lg6Avd9lVGTPBw6Cm6tiGe7b14/Z7rpaOB61ceyEykBdZkPBgolWR/q8ClSTtw/1g==", "43ffed9d2c3913cefe6feb682ec613c0bb82371afc8669a0c3015d7790852f7e": "ec+voESSeq12VKSDqrXcQwLycj/tmnHEp12buz8QB5GWrb/zBAjYSi/77TVDWnm7Ztn9aPM40iohrn2JunmRA4f66NVnzkNR2xCq2OM/GYzeHoPZzJLUW+wLqyQq+VeMyYsoM1nScMT9XLmnBYCbHcc81C/AZqIPjgjSxcPl4fbKTlfWeRaPYM2tzkbYbjCMvaGHBNguiSG0bvOYkSatxFF6OtRaA5V8kkU=", "220a9cca3b0cccf2c02567868dfd6a00231241d3dd82728da029f275d2efea79": "/xeSDvWIjoo+ZhZ5xLMrOx36zgM19h3VXWNU/nW5tjNNU4QM8JWZ1dck1R4lJ2XAoYn1ynKHsUiZRPbzIr15aMpLAFcjFyvQ/PWcTnCSdklv4hpVlEFy2TKYV9a91ANus3omBkrCZS+kbWmcXk4/LFLsDez6PeCcH/cW/7EhAUkZSZjAKrM2WismiouQBV+4Iv6ZTiMITN0qsSit/q5BGOC85th3p2L/Y/DXq09W", "9418586073dcb7dcad1f021eae59dc2a034f769709a84bc1f4236a2b7b6acaf8": "32AdFCC1oThoWTMu/zUKIIh/jyekf0R206eg8vHrcVemsenNsgmOmsKCv6971cJeHdk4wiLhz1eCFGBlvsGa98gatksNDxC2lUr0FhNJaWD/AxjhcRrYOxKl/bcqjR9I2cxovrJgVhuDiyEUwNAIvzTkEYGuhgsLdnJMWUg+gyL4nmCZXZ5FOIxs8OWsG+E4N9JVFTg8yGHdFVTDKmsAgbfj5lOrcqQUZw==", "a7a7e66b2048d6b2a97505eed6331405d39f2e3da1f12b09562aa4ca96de06c3": "JmmBco5NW2zVBltXSKBgSAZXh253vSONWMjGkhjZ4b3ZkgF9xx7LXAj6SlhUtkwDez0JeOSp6VIUnj476dJVkNE73RgSfGuRCBBedY8OR6Ok3tnuXWED6L72x3PZ3PQCh8WkNBlxfiSnSBL/RZUR3eAa7Czplc6AUVeSKWNyrPmdxKdMO2Bf72tVtdnKNNvaKVeMaHLvCLTj64BRfYNN5Od0P+BL/DrR4yJagKpA/MWfXBCevQ==", "cb6e1fb34c8e8052dc373698d22fcf5aab57a924a9cbc8eb9d75743449a022d6": "spXZYIBMPI/d4xsQ/Lj44H6Sfz/zhOoY8FHKhitSdq+hEfVm5tH4eXYpudFvRT8ClULVfKaZEP05enHWAzSZkIUYP9G2yjijqpnlJV6qHfTBg7r981o+eVlnepFFDYHOyRiXTenirteDKJ67fRJDwKEXKk+DDP66PdunDU4Sp4kkmYVWStf1+cqRKnFCisydnC0sLT7twoKYlFXFIIEB23vYibXMWLuIv2w="},OCC=[[2, 2, 2, 0], [2, 2, 1, 0], [2, 2, 0, 0], [2, 2, 0, 0]];
+var MSG=[
+ "Алдаа гаргах бол сурч байгаа гэсэн үг. Үргэлжлүүл!",
+ "Чи өдөр бүр өчигдрөөсөө илүү сайн болж байна.",
+ "Асуух нь зоригтой хүний шинж. Чөлөөтэй асуугаарай.",
+ "Чиний санаа ангид хэрэгтэй. Хэлж сураарай.",
+ "Хэцүү бодлого бол ухаалаг болох боломж.",
+ "Хамтрагчаа дэмжвэл чи өөрөө ч илүү сайн ойлгоно.",
+ "Жижиг алхам бүр чамайг урагш хөтөлж байна.",
+ "Чи чадна. Зүгээр л үргэлжлүүлээрэй.",
+ "Өнөөдрийн хичээлээс нэг шинэ зүйл сур, тэр нь гайхалтай эхлэл.",
+ "Сайн найз бол хамгийн сайн багш. Чи ч бас тийм байж чадна.",
+ "Шинэ жилд чамд амжилт хүсье, багш чамд итгэж байна.",
+ "Өөртөө итгэ, чи бодсоноосоо илүү их юм чадна."
+];
+var L=document.getElementById("lights");for(var i=0;i<26;i++)L.appendChild(document.createElement("i"));
+
+function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function hex(u){return Array.prototype.map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("");}
+function norm(s){return s.toLowerCase().replace(/ө/g,"о").replace(/ү/g,"у").replace(/ё/g,"е").replace(/[^а-яa-z0-9]/g,"");}
+
+var NS="http://www.w3.org/2000/svg",CW=300,SG=14,BG=60,X0=(1400-(4*CW+2*SG+BG))/2;
+function build(){
+  var o='<svg class="msvg" viewBox="0 0 1400 700" xmlns="'+NS+'" role="img" aria-label="Суудлын зураглал">';
+  o+='<rect x="400" y="0" width="600" height="46" rx="10" fill="#e2e8f0"/><text x="700" y="23" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="22" fill="#334155">САМБАР · БАГШ</text>';
+  for(var br=0;br<2;br++){var bx=X0+br*(2*CW+SG+BG);
+    o+='<rect x="'+bx+'" y="70" width="'+(2*CW+SG)+'" height="37" rx="8" fill="#d0ebff"/><text x="'+(bx+CW+SG/2)+'" y="89" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="20" fill="#0b4f78">'+(br+1)+'-р салаа</text>';}
+  for(var c=0;c<4;c++){
+    var x=X0+Math.floor(c/2)*(2*CW+SG+BG)+(c%2)*(CW+SG);
+    o+='<text x="'+(x+CW/2)+'" y="130" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="20" fill="#0f4c5c">'+(c+1)+'-р эгнээ</text>';
+    for(var r=0;r<4;r++){
+      var y=150+r*134;
+      o+='<rect x="'+x+'" y="'+y+'" width="'+CW+'" height="120" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>';
+      o+='<text x="'+(x+26)+'" y="'+(y+60)+'" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="30" fill="#0f4c5c">'+(r+1)+'</text>';
+      for(var k=0;k<2;k++){
+        var xx=x+50+k*118,id=c+"-"+r+"-"+k;
+        if(k<OCC[c][r]) o+='<g class="seat" id="s'+id+'"><rect x="'+xx+'" y="'+(y+22)+'" width="110" height="76" rx="10" fill="#fff" stroke="#0f4c5c" stroke-width="2"/><text x="'+(xx+55)+'" y="'+(y+60)+'" text-anchor="middle" dominant-baseline="central" font-size="26" fill="#f1c40f">★</text></g>';
+        else o+='<rect x="'+xx+'" y="'+(y+22)+'" width="110" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>';
+      }
+    }
+  }
+  document.getElementById("map").innerHTML=o+'</svg>';
+}
+build();
+
+function mark(id,name,fill,stroke){
+  var g=document.getElementById("s"+id);if(!g)return;
+  var rc=g.querySelector("rect"),t=g.querySelector("text");
+  rc.setAttribute("fill",fill);rc.setAttribute("stroke",stroke);rc.setAttribute("stroke-width","4");
+  var fs=Math.min(19,Math.floor(96/(name.length*0.6)));
+  t.textContent=name;t.setAttribute("font-size",fs);t.setAttribute("font-weight","700");t.setAttribute("fill","#1f2937");
+}
+function reset(){build();}
+
+async function lookup(raw){
+  var key=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(raw)),"PBKDF2",false,["deriveBits"]);
+  var bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},key,512));
+  var id=hex(bits.slice(0,32));
+  if(!RECS[id])return null;
+  var d=b64(RECS[id]);
+  var ak=await crypto.subtle.importKey("raw",bits.slice(32),"AES-GCM",false,["decrypt"]);
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},ak,d.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+document.getElementById("f").onsubmit=async function(e){
+  e.preventDefault();
+  var v=document.getElementById("nm").value,btn=document.getElementById("btn"),err=document.getElementById("err"),me=document.getElementById("me");
+  err.style.display="none";me.style.display="none";
+  if(!norm(v)){err.textContent="Эхлээд нэрээ бичээрэй.";err.style.display="block";return;}
+  btn.disabled=true;var p=null;
+  try{p=await lookup(v);}catch(x){p=null;}
+  btn.disabled=false;
+  reset();
+  if(!p){err.textContent="Нэр олдсонгүй. Зөвхөн өөрийн нэрийг (овоггүй) зөв бичээрэй.";err.style.display="block";return;}
+  mark(p.s,p.n,"#ffd43b","#e8590c");
+  if(p.m)mark(p.ms,p.m,"#c3fae8","#087f5b");
+  var h='<div class="big">'+p.n+', чиний суудал</div><div class="r"><b>'+p.d+'</b></div>';
+  if(p.m)h+='<div class="r">Хамтрагч: <b>'+p.m+'</b></div>';
+  h+='<div class="msg">'+MSG[p.g%MSG.length]+'</div>';
+  me.innerHTML=h;me.style.display="block";
+  me.scrollIntoView({behavior:"smooth",block:"nearest"});
+  var sc=document.getElementById("map"),st=document.getElementById("s"+p.s);
+  if(sc.scrollWidth>sc.clientWidth){var a=st.getBoundingClientRect(),b=sc.getBoundingClientRect();sc.scrollTo({left:sc.scrollLeft+a.left-b.left-sc.clientWidth/2+a.width/2,behavior:"smooth"});}
+  burst(50);
+};
+
+var cv=document.getElementById("cf"),cx=cv.getContext("2d"),P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;sn.width=innerWidth;sn.height=innerHeight;}
+var sn=document.getElementById("snow"),sx=sn.getContext("2d"),F=[];rs();addEventListener("resize",rs);
+function burst(n){
+  var cols=["#ff6b6b","#ffd43b","#51cf66","#339af0","#cc5de8","#ff922b"];
+  for(var i=0;i<n;i++)P.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-2,r:Math.random()*6+3,c:cols[i%6],l:90+Math.random()*40});
+  if(P.length===n)tick();
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(function(p){return p.l>0});
+  P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*1.6);});
+  if(P.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height);
+}
+document.getElementById("gift").onclick=function(){
+  this.style.display="none";
+  document.getElementById("main").style.display="block";
+  burst(160);
+};
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,NF=still?0:70;
+for(var i=0;i<NF;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,s:Math.random()*1+.4,d:Math.random()*Math.PI*2});
+function snowTick(){
+  sx.clearRect(0,0,sn.width,sn.height);sx.fillStyle="rgba(255,255,255,.85)";
+  F.forEach(function(f){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.5;if(f.y>sn.height){f.y=-5;f.x=Math.random()*sn.width;}sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.283);sx.fill();});
+  requestAnimationFrame(snowTick);
+}
+if(NF)snowTick();
+</script>
+</body>
+</html>
