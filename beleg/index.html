@@ -96,13 +96,13 @@ input[type=text]{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:1
     <button id="gift" aria-label="Хэн бэ?"><span class="box">🎁</span><br><span class="hint">Хэн бэ? Товшоорой</span></button>
     <p class="sub" style="margin-top:14px">Багш нэг суралцагчид шинэ жилийн бэлэг өгнө. Энэ хэн бол оо?</p>
     <div class="card" id="ask">
-      <h2>Хэнд очих вэ?</h2><p class="note" style="margin-top:0">Багш нууц кодыг бичиж нээнэ.</p>
+      <h2>Дутуу үгийг тааж нээгээрэй!</h2><p style="font-size:22px;font-weight:800;color:#13315c;margin:6px 0 2px;line-height:1.4"><span style="color:#a61e4d;letter-spacing:4px">_ _ _ _ _ _ _ _</span> хүнд амжилт заавал ирдэг</p><p class="note" style="margin-top:0">8 үсэгтэй үг. Зөв таасан хүнд бэлгийн эзэн нээгдэнэ.</p>
       <form class="row1" id="f" autocomplete="off">
-        <input type="text" id="nm" placeholder="Багшийн нууц код" autocapitalize="none" aria-label="Код">
+        <input type="text" id="nm" placeholder="Дутуу үгийг бич" autocapitalize="none" aria-label="Код">
         <button class="go" id="btn" type="submit">Нээх</button>
       </form>
-      <div id="err">Код таарсангүй. Дахин оролдоорой.</div>
-      <div class="note">Нэрийг таах боломжгүй: зөвхөн багшийн кодоор нээгдэнэ.</div>
+      <div id="err">Буруу байна. Дахин оролдоорой.</div>
+      
     </div>
   </div>
 
@@ -142,7 +142,7 @@ input[type=text]{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:1
 </div>
 
 <script>
-var SALT="hEzXRszNezx2QCTtO7lDyQ==",ITER=150000,ID="f23f0b956dc01d0d3df11dccc13edde5978274ef640cdbe0f69bfa11172da0fa",BLOB="9nPPHohf+zHQXD5ujTE/knhPvmeaFZ6b6UZXZ3r9zj7x5BZOJghLFZRRYvCdFxWUuwI0/kxEdERU9Bl/FfeRoubh9WAjVEetK6pOMwuN9NVVX7U3UWjaIVdIa7DgGDmjHPfa6etKMwhSqBBgXzLuWSRQ+bCPAzxX5cxte34ivrU1DkdT45Pe8LLNHvyFCUKyaAcSIfb1UB0BzEZNqiv7HQr0+vzGXOMKJo9WtzMkGXO59qbsSobo9Pgn0RtC2qDOhv9dTsp5M6E2fAkL9JukHz1fJab0K2FRoA==";
+var SALT="8s3PUi9prXUUY4E6EcmFvg==",ITER=150000,ID="b8eed0124fbdc00d6e392afedd1672926130e791bd294688ad519342b15d7a22",BLOB="YqLXdUgZkPwf9FipWwopaP3HZ5q2r61NrGvWaN2gWBKnHROi2sH3u9OVwoX+j1+2N/7eijuIXf1ix84+aqK2o5WKae36kQEEWFJF7eZO7PC3051LA8zHk8Qadlfh5zsJW0EDunDzh7H5FTKBTA9JMqNjudDBvSS1GHsyRgHi5l1ekizg9hitjPD9XpKkwXo7Wkp4pz9j8kQBZN5aLhg/xr7s8TRBtLGPkL8lLWI9XC2dqCbenXlGH9JngJL2+Qrqzb+Li9ozY5cpLAQkfi+voMjLT5S7TcNolw==";
 function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 function hex(u){return Array.prototype.map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("");}
 function norm(s){return s.toLowerCase().replace(/ө/g,"о").replace(/ү/g,"у").replace(/ё/g,"е").replace(/[^а-яa-z0-9]/g,"");}
@@ -196,11 +196,11 @@ document.getElementById("f").onsubmit=async function(e){
   e.preventDefault();
   var v=document.getElementById("nm").value,btn=document.getElementById("btn"),err=document.getElementById("err");
   err.style.display="none";
-  if(!norm(v)){err.textContent="Эхлээд кодыг бичээрэй.";err.style.display="block";return;}
+  if(!norm(v)){err.textContent="Эхлээд үгээ бичээрэй.";err.style.display="block";return;}
   btn.disabled=true;var p=null;
   try{p=await unlock(v);}catch(x){p=null;}
   btn.disabled=false;
-  if(!p){err.textContent="Код таарсангүй. Дахин оролдоорой.";err.style.display="block";return;}
+  if(!p){err.textContent="Буруу байна. Дахин оролдоорой.";err.style.display="block";return;}
   show(p);
 };
 
