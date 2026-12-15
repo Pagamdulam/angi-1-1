@@ -142,7 +142,7 @@ input[type=text]{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:1
 </div>
 
 <script>
-var SALT="fioLZIlEsJ5E2arrccf5rA==",ITER=150000,ID="4aa6bb2ff1fe420a855dc6d5c0ba7820acf851f952cc6ffcaf9645d1d4c62740",BLOB="mIgoZxvnTiP7PoN5/D5U3ZfE+8H66NkOrDi3GbcTIYV9JuhqrYLka71Siq9Yta61eSwTB5VPN2/NaYojv6qY5ytHP6P/XouUa31XOIOeleTljX3C8fPNcQfq9qkfKp9fMPWcWd48y4NK6Q2sBW7JnE5jj/ea+RpiO16fhYMmsGfFafc5pjBmiTYVwQYX1SZ9PpW2K+6ng8YX6SdiujBmgNZQJOpHlZL2PKDfDok/USUTFOo50Hg1uuI6sJZi1QZRhw6ndTOvaxuLmjWTprIHqs5R0WNjnnnWvA==";
+var SALT="NghxwH/PA35njNHCC5qaog==",ITER=150000,ID="d0f8604d0f432e246ad5c5ee8a781868523f3c86e82abd9d12e9ec8a65d0f6b4",BLOB="mVnyaHhblGYBHR0EkOiZJYNfqeFiMj8IZ4VtmE7ngd3G900btEMNk0FGOjNOhSoVEgDzpX8vMo2DQw/ds+e1sNfSK/uBzwhjVs8Ojdf/JA0PoGF+43R0THz+Qp1T+hYqp/Pp3yPCPLWCYA5bGKCOFavCPh72tuP4Lez682CZo0ck/OgkqSRu/EXkJb/bz4SqcxZ8PnPOTZZN1sK6baJ5ThmmgPbWleVW70RzOpGu/gdF2E4ge9TKVEvKidn7rmLnkjoi55IIJZOSKN8J90nJ/8IkHneUTPXoMA==";
 function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 function hex(u){return Array.prototype.map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("");}
 function norm(s){return s.toLowerCase().replace(/ө/g,"о").replace(/ү/g,"у").replace(/ё/g,"е").replace(/[^а-яa-z0-9]/g,"");}
@@ -160,9 +160,12 @@ async function unlock(raw){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-document.getElementById("gift").onclick=function(){
-  var a=document.getElementById("ask");a.style.display="block";
-  document.getElementById("nm").focus();a.scrollIntoView({behavior:"smooth",block:"center"});
+var HC=decodeURIComponent((location.hash||"").slice(1));
+if(HC){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function openAsk(){var a=document.getElementById("ask");a.style.display="block";document.getElementById("nm").focus();a.scrollIntoView({behavior:"smooth",block:"center"});}
+document.getElementById("gift").onclick=async function(){
+  if(HC){var p=null;try{p=await unlock(HC);}catch(x){p=null;}if(p){show(p);return;}}
+  openAsk();
 };
 
 function show(p){
