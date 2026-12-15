@@ -96,13 +96,13 @@ input[type=text]{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:1
     <button id="gift" aria-label="Хэн бэ?"><span class="box">🎁</span><br><span class="hint">Хэн бэ? Товшоорой</span></button>
     <p class="sub" style="margin-top:14px">Багш нэг суралцагчид шинэ жилийн бэлэг өгнө. Энэ хэн бол оо?</p>
     <div class="card" id="ask">
-      <h2>Хэнд очих вэ?</h2>
+      <h2>Хэнд очих вэ?</h2><p class="note" style="margin-top:0">Багш нууц кодыг бичиж нээнэ.</p>
       <form class="row1" id="f" autocomplete="off">
-        <input type="text" id="nm" placeholder="Багшийн хэлсэн нэрийг бич" autocapitalize="words" aria-label="Нэр">
+        <input type="text" id="nm" placeholder="Багшийн нууц код" autocapitalize="none" aria-label="Код">
         <button class="go" id="btn" type="submit">Нээх</button>
       </form>
-      <div id="err">Нэр таарсангүй. Дахин оролдоорой.</div>
-      <div class="note">Нэрийг зөвхөн нэрээр нь нээнэ. Сайтын кодонд нэр шууд бичигдээгүй.</div>
+      <div id="err">Код таарсангүй. Дахин оролдоорой.</div>
+      <div class="note">Нэрийг таах боломжгүй: зөвхөн багшийн кодоор нээгдэнэ.</div>
     </div>
   </div>
 
@@ -110,6 +110,7 @@ input[type=text]{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:1
     <div class="hero2">
       <span class="badge">ШИНЭ ЖИЛИЙН БЭЛЭГ · 2026</span>
       <div class="big" id="rn"></div>
+      <button class="again" id="boom" style="display:inline-block;margin:6px 0 10px">🎉 Баярын салют!</button>
       <p>1-р улиралд хамгийн өргөн хүрээнд тууштай ахиц гаргасан суралцагчаар сонгогдлоо!</p>
     </div>
     <div class="card">
@@ -135,14 +136,13 @@ input[type=text]{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:1
       <p><span id="ln"></span> минь, <em>өсөлт гэдэг бол өдөр бүрийн жижиг алхмын нийлбэр.</em> Чи энэ улиралд зөвхөн нэг хичээл дээр биш, олон хичээл дээр өөрийгөө ахиулж чадлаа. Тууштай хичээллэсэн чинь дүн дээр харагдаж байна. Шинэ жилд химийг дараагийн зорилгоо болгоод, үүнээсээ ч илүү өсөөрэй.</p>
       <p class="sign">— Анги даасан багш Т.Пагамдулам</p>
     </div>
-    <button class="again" id="boom">🎉 Баярын салют!</button>
   </div>
 
   <p class="foot">Шинэ жилийн мэнд хүргэе! Хамтдаа суралцаж, хамтдаа өснө. 🎄</p>
 </div>
 
 <script>
-var SALT="ATFmAYzSNGG2KpT1TzE19w==",ITER=150000,ID="5a8cc45bf7ec1b52934480748778c42e808a76556d12ca5df2c7f53fe0144a33",BLOB="CNpaoWc+jocAXy3K78qNA+72Ih8e3b68LSJVlqeckVZAA/cBl1kBYofRcxnE1+gOATOJYFBgBacvbJuo8wrpu8vqNiSz5BvjlfES/G15B93510KZWA+ecuIBLED0Ob+Ua9LOQOliJ8lMFOQzmhsxPCCQN4r2re1HUzdHT5MRj2Ys0vphKIzDhjtkQIe/PO1AWjPCEpANgdryHbxkpSLRtpnYdLxZXDtK4yqBQDpSoSiFTgFivGEF+ODTo/ICOjz+ePh3H7ycgFK6q4YLyUPQC6QGNmgtXmTV6Q==";
+var SALT="fioLZIlEsJ5E2arrccf5rA==",ITER=150000,ID="4aa6bb2ff1fe420a855dc6d5c0ba7820acf851f952cc6ffcaf9645d1d4c62740",BLOB="mIgoZxvnTiP7PoN5/D5U3ZfE+8H66NkOrDi3GbcTIYV9JuhqrYLka71Siq9Yta61eSwTB5VPN2/NaYojv6qY5ytHP6P/XouUa31XOIOeleTljX3C8fPNcQfq9qkfKp9fMPWcWd48y4NK6Q2sBW7JnE5jj/ea+RpiO16fhYMmsGfFafc5pjBmiTYVwQYX1SZ9PpW2K+6ng8YX6SdiujBmgNZQJOpHlZL2PKDfDok/USUTFOo50Hg1uuI6sJZi1QZRhw6ndTOvaxuLmjWTprIHqs5R0WNjnnnWvA==";
 function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 function hex(u){return Array.prototype.map.call(u,function(x){return("0"+x.toString(16)).slice(-2)}).join("");}
 function norm(s){return s.toLowerCase().replace(/ө/g,"о").replace(/ү/g,"у").replace(/ё/g,"е").replace(/[^а-яa-z0-9]/g,"");}
@@ -193,11 +193,11 @@ document.getElementById("f").onsubmit=async function(e){
   e.preventDefault();
   var v=document.getElementById("nm").value,btn=document.getElementById("btn"),err=document.getElementById("err");
   err.style.display="none";
-  if(!norm(v)){err.textContent="Эхлээд нэрийг бичээрэй.";err.style.display="block";return;}
+  if(!norm(v)){err.textContent="Эхлээд кодыг бичээрэй.";err.style.display="block";return;}
   btn.disabled=true;var p=null;
   try{p=await unlock(v);}catch(x){p=null;}
   btn.disabled=false;
-  if(!p){err.textContent="Нэр таарсангүй. Дахин оролдоорой.";err.style.display="block";return;}
+  if(!p){err.textContent="Код таарсангүй. Дахин оролдоорой.";err.style.display="block";return;}
   show(p);
 };
 
